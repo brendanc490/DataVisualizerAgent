@@ -1,0 +1,32 @@
+table_name,column_name,data_type,nullable,primary_key,foreign_key,default,description
+users,id,INTEGER,NO,YES,NO,,Unique user identifier
+users,email,TEXT,NO,NO,NO,,User email address (unique)
+users,name,TEXT,NO,NO,NO,,Full name of the user
+users,created_at,DATETIME,YES,NO,NO,CURRENT_TIMESTAMP,Timestamp when the user was created
+
+products,id,INTEGER,NO,YES,NO,,Unique product identifier
+products,name,TEXT,NO,NO,NO,,Product name
+products,description,TEXT,YES,NO,NO,,Product description
+products,price_cents,INTEGER,NO,NO,NO,,Price in cents to avoid floating point issues
+products,stock,INTEGER,NO,NO,NO,0,Available inventory count
+products,created_at,DATETIME,YES,NO,NO,CURRENT_TIMESTAMP,Timestamp when the product was created
+
+orders,id,INTEGER,NO,YES,NO,,Unique order identifier
+orders,user_id,INTEGER,NO,NO,YES,,Reference to users.id
+orders,status,TEXT,NO,NO,NO,PENDING,Order status (PENDING COMPLETED CANCELLED)
+orders,total_cents,INTEGER,NO,NO,NO,,Total order amount in cents
+orders,created_at,DATETIME,YES,NO,NO,CURRENT_TIMESTAMP,Timestamp when the order was created
+
+order_items,id,INTEGER,NO,YES,NO,,Unique order item identifier
+order_items,order_id,INTEGER,NO,NO,YES,,Reference to orders.id
+order_items,product_id,INTEGER,NO,NO,YES,,Reference to products.id
+order_items,quantity,INTEGER,NO,NO,NO,,Quantity of the product in the order
+order_items,price_cents,INTEGER,NO,NO,NO,,Snapshot of product price at purchase time
+
+payments,id,INTEGER,NO,YES,NO,,Unique payment identifier
+payments,order_id,INTEGER,NO,NO,YES,,Reference to orders.id
+payments,amount_cents,INTEGER,NO,NO,NO,,Payment amount in cents
+payments,payment_method,TEXT,NO,NO,NO,,Payment method (e.g. CARD PAYPAL)
+payments,status,TEXT,NO,NO,NO,,Payment status (SUCCESS FAILED REFUNDED)
+payments,transaction_ref,TEXT,YES,NO,NO,,External payment processor reference
+payments,created_at,DATETIME,YES,NO,NO,CURRENT_TIMESTAMP,Timestamp when the payment was created

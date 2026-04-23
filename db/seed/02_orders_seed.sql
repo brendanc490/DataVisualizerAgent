@@ -1,0 +1,11 @@
+INSERT INTO orders (id, user_id, status, total_cents) VALUES
+(1, 1, 'COMPLETED', 122500),
+(2, 2, 'COMPLETED', 7500),
+(3, 3, 'PENDING', 20000),
+(4, 4, 'COMPLETED', 15000),
+(5, 5, 'CANCELLED', 3000),
+(6, 6, 'COMPLETED', 4500),
+(7, 7, 'PENDING', 80000),
+(8, 8, 'COMPLETED', 6500),
+(9, 9, 'COMPLETED', 9000),
+(10, 10, 'PENDING', 11000);
